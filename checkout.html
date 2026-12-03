@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <meta content="Review student selections, course quantities and estimated enrollment totals with the EduSphere checkout." name="description"/>
+        <meta content="#142c44" name="theme-color"/>
+        <title>Checkout | EduSphere</title>
+        <link href="style.css" rel="stylesheet"/>
+        <link href="checkout.css" rel="stylesheet"/>
+        <link href="images/favicon.png" rel="icon" type="image/png"/>
+        <script defer="" src="checkout.js">
+
+        </script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a aria-label="EduSphere home" class="brand" href="index.html#home"><span aria-hidden="true" class="brand-icon"></span>EduSphere<span class="brand-dot">.</span></a>
+                <nav aria-label="Main navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a aria-current="page" href="checkout.html">Checkout</a></li>
+                    </ul>
+                </nav>
+                <a class="button button-small" href="checkout.html">Get Started <span aria-hidden="true">↗</span></a>
+            </div>
+        </header>
+        <main id="main-content">
+            <section class="checkout-heading">
+                <div class="container">
+                    <nav aria-label="Breadcrumb" class="breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span aria-hidden="true">/</span>
+                        <a href="index.html#courses">Courses</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">Checkout</span>
+                    </nav>
+                    <p class="eyebrow">YOUR NEXT CHAPTER, PLANNED</p>
+                    <h1>Review your learning order.</h1>
+                    <p>Add your students, choose their courses and see every detail before taking the next step.</p>
+                    <div aria-label="Checkout process" class="checkout-steps">
+                        <span><b>01</b> Choose your learning</span>
+                        <span><b>02</b> Review the summary</span>
+                        <span><b>03</b> Continue on WhatsApp</span>
+                    </div>
+                </div>
+            </section>
+            <section class="checkout-page">
+                <div class="container">
+                    <p class="checkout-notice" hidden="" id="unknown-selection" role="status">That course or plan is not available. Please choose from the catalog below.</p>
+                    <form action="thank-you.html" aria-describedby="checkout-note" class="checkout-grid" id="checkout-form" method="get">
+                        <div class="checkout-main">
+                            <section aria-labelledby="buyer-title" class="checkout-panel">
+                                <div class="panel-heading">
+                                    <span aria-hidden="true" class="step-number">01</span>
+                                    <div>
+                                        <h2 id="buyer-title">Your details</h2>
+                                        <p>The contact person for this enrollment request.</p>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="buyer-name">Full Name <span aria-hidden="true">*</span></label>
+                                        <input autocomplete="name" id="buyer-name" maxlength="100" minlength="2" name="buyer-name" pattern=".*\S.*" placeholder="Your full name" required="" type="text"/>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="buyer-email">Email Address <span aria-hidden="true">*</span></label>
+                                        <input autocomplete="email" id="buyer-email" maxlength="150" name="buyer-email" placeholder="you@example.com" required="" type="email"/>
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label for="buyer-phone">Phone Number <span class="optional-label">(optional)</span></label>
+                                    <input autocomplete="tel" id="buyer-phone" maxlength="24" name="buyer-phone" placeholder="Your contact number" type="tel"/>
+                                </div>
+                            </section>
+                            <section aria-labelledby="students-title" class="checkout-panel">
+                                <div class="panel-heading">
+                                    <span aria-hidden="true" class="step-number">02</span>
+                                    <div>
+                                        <h2 id="students-title">Students &amp; courses</h2>
+                                <p><span id="student-count">1</span> <span id="student-word">student</span> in this request. Add up to 10.</p>
+                                    </div>
+                                </div>
+                                <p class="field-help">Choose one course or plan per student. Standard and Premium include access to all 8 courses.</p>
+                                <div id="student-list">
+
+                                </div>
+                                <button class="button button-outline add-student" disabled="" id="add-student" type="button"><span aria-hidden="true">+</span> Add another student</button>
+                                <p class="field-help" hidden="" id="student-limit" role="status">Maximum 10 students per request. Remove a student to change the group.</p>
+                            </section>
+                            <section aria-labelledby="notes-title" class="checkout-panel">
+                                <h2 id="notes-title">Anything else?</h2>
+                                <div class="form-field order-notes">
+                                    <label for="order-notes">Order notes <span class="optional-label">(optional)</span></label>
+                                    <textarea id="order-notes" maxlength="500" name="order-notes" placeholder="Share your goals or a question about this order…" rows="3"></textarea>
+                                </div>
+                            </section>
+                        </div>
+                        <aside aria-labelledby="summary-title" class="order-summary">
+                            <div class="summary-heading">
+                                <h2 id="summary-title">Order summary</h2>
+                                <span class="summary-count" id="summary-count">1 student</span>
+                            </div>
+                            <p class="empty-order" id="empty-order">Your learning order starts here. Select a course or plan for each student.</p>
+                            <ul aria-label="Selected courses and quantities" class="summary-items" id="summary-items">
+
+                            </ul>
+                            <details class="student-breakdown" open="">
+                                <summary>
+                                    Student selections
+                                </summary>
+                                <ol id="summary-students">
+
+                                </ol>
+                            </details>
+                            <dl class="checkout-totals">
+                                <div>
+                                    <dt>
+                                        Course fees
+                                        <span>(one-time)</span>
+                                    </dt>
+                                    <dd id="one-time-total">
+                                        ₹0
+                                    </dd>
+                                </div>
+                                <div hidden="" id="monthly-row">
+                                    <dt>
+                                        Plans
+                                        <span>(first month)</span>
+                                    </dt>
+                                    <dd id="monthly-total">
+                                        ₹0
+                                    </dd>
+                                </div>
+                                <div class="grand-total">
+                                    <dt>
+                                        Estimated total
+                                    </dt>
+                                    <dd id="order-total">
+                                        ₹0
+                                    </dd>
+                                </div>
+                            </dl>
+                            <p class="field-help" hidden="" id="monthly-explanation">Includes the first month of each selected plan. Plans are priced per student, per month; no recurring payment is set up here.</p>
+                            <p class="checkout-payment-note"><span aria-hidden="true">✓</span> Review first. No payment collected.</p>
+                            <button class="button" disabled="" id="send-order" type="submit">Send order request <span aria-hidden="true">↗</span></button>
+                            <p class="form-note" id="checkout-note">Your contact details, student names, selections and estimated total will open in a WhatsApp draft to +91 8586861324. Review it and tap Send in WhatsApp. Sending a request does not confirm enrollment.</p>
+                            <div aria-live="polite" class="whatsapp-feedback" hidden="" id="checkout-feedback" role="status">
+                                <p><strong>Your order draft is ready.</strong> Review it in WhatsApp and tap Send. If a new tab did not open, use the link below.</p>
+                                <a class="text-link" id="order-whatsapp-link" rel="noopener noreferrer" target="_blank">Open WhatsApp order draft ↗</a>
+                            </div>
+                            <noscript>
+                                <p class="form-note">Enable JavaScript to select students and calculate your order, or <a href="https://wa.me/918586861324" rel="noopener noreferrer" target="_blank">contact us directly on WhatsApp</a>.</p>
+                            </noscript>
+                            <p aria-live="polite" class="sr-only" id="summary-status" role="status"></p>
+                        </aside>
+                    </form>
+                    <template id="student-template">
+                        <article class="student-card">
+                            <div class="student-card-heading">
+                                <h3>Student</h3>
+                                <button class="remove-student" type="button">Remove</button>
+                            </div>
+                            <div class="form-field">
+                                <label class="name-label" for="student-name">Student Name <span aria-hidden="true">*</span></label>
+                                <input class="student-name" id="student-name" maxlength="80" minlength="2" name="student-name" pattern=".*\S.*" placeholder="Student’s full name" required="" type="text"/>
+                            </div>
+                            <div class="form-field">
+                                <label class="item-label" for="student-item">Course or Plan <span aria-hidden="true">*</span></label>
+                                <select class="student-item" id="student-item" name="student-item" required="">
+                                    <option value="">Choose a course or learning plan</option>
+                                </select>
+                            </div>
+                        </article>
+                    </template>
+                    <p class="checkout-bottom-note">Sample academic prices · Enrollment and payment arrangements are confirmed separately after your enquiry.</p>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <a class="brand" href="index.html#home"><span aria-hidden="true" class="brand-icon"></span>EduSphere<span class="brand-dot">.</span></a>
+                        <p>A little learning today.<br/>A brighter future tomorrow.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h2>Explore</h2>
+                        <a href="index.html#home">Home</a>
+                        <a href="index.html#courses">Courses</a>
+                        <a href="index.html#about">About us</a>
+                    </div>
+                    <div class="footer-links">
+                        <h2>Your next step</h2>
+                        <a href="index.html#pricing">Learning plans</a>
+                        <a href="index.html#testimonials">Student stories</a>
+                        <a href="index.html#contact">Contact us</a>
+                        <a href="checkout.html">Checkout</a>
+                    </div>
+                    <div class="footer-social">
+                        <h2>Stay connected</h2>
+                        <p>Keep your curiosity close.</p>
+                        <div class="social-links">
+                            <a aria-label="Instagram, opens in a new tab" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank">ig</a>
+                            <a aria-label="LinkedIn, opens in a new tab" href="https://www.linkedin.com/" rel="noopener noreferrer" target="_blank">in</a>
+                            <a aria-label="YouTube, opens in a new tab" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">▶</a>
+                        </div>
+                        <small>Demo links to social platforms.</small>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 EduSphere. All rights reserved.</p>
+                    <p>Web Development Lab · Assignment 5 / HTML5, CSS3 &amp; JavaScript</p>
+                    <a href="index.html#home">Back to top <span aria-hidden="true">↑</span></a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
